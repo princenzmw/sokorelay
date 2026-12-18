@@ -1,0 +1,79 @@
+{
+  "brand": "Rift Valley Grain & Livestock Co-op",
+  "networks": [
+    {
+      "name": "rift_coop",
+      "front_man": "rift_coop_front",
+      "hocon": "./rift_coop.network.json",
+      "description": "Eldoret wholesale grain and livestock co-op offering version-locked maize, beans, and goat lots.",
+      "tags": [
+        "agentified-website",
+        "kenya-wholesale",
+        "agricoop"
+      ],
+      "sample_queries": [
+        "What maize, beans, and goat lots are currently in stock?",
+        "Quote 5 bags of dry white maize (90 kg).",
+        "Reserve 2 bags of Rosecoco beans (90 kg) for our shop.",
+        "Can you offer credit or check M-Pesa statements?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Independent supplier co-op; shares public catalog/quotes and buyer-confirmed reservations."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rift_coop",
+    "front_man": "rift_coop_front",
+    "available": false,
+    "reason": "Static wholesale node; reservations run client-side or through origin-isolated write windows."
+  },
+  "theme": {
+    "primary": "#3f6212"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rift_coop",
+        "front_man": "rift_coop_front",
+        "aliases": [
+          "rift_coop",
+          "rift_coop_front"
+        ],
+        "url": "rift_coop"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_catalog",
+      "quote_lot",
+      "reserve_lot"
+    ]
+  }
+}

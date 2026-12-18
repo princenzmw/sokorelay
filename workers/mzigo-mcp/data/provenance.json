@@ -1,0 +1,25 @@
+{
+  "datasetName": "World Bank Real Time Food Prices (RTFP) - Kenya",
+  "sourceCsv": "KEN_RTFP_mkt_2007_2026-10-05.csv",
+  "sourceSha256": "b42fc5677cdc6542da16a2fd7c40d97b5a3997ed12634addf6435c7b585c6a65",
+  "totalRows": 55692,
+  "marketCount": 233,
+  "countyCount": 27,
+  "dateMin": "2007-01-01",
+  "dateMax": "2026-10-01",
+  "currency": "KES",
+  "commodities": {
+    "maize_fao": {
+      "label": "Maize (1 kg)",
+      "unit": "KG"
+    },
+    "beans": {
+      "label": "Beans (1 kg)",
+      "unit": "KG"
+    },
+    "livestock_goat_s_fao": {
+      "label": "Goat (1 head)",
+      "unit": "Head"
+    }
+  }
+}

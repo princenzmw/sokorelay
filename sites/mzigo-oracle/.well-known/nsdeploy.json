@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "mzigo_oracle",
+      "front_man": "mzigo_oracle_front",
+      "aliases": [
+        "mzigo_oracle",
+        "mzigo_oracle_front"
+      ],
+      "url": "mzigo_oracle"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

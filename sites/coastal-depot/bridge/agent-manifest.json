@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "coastal_depot"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

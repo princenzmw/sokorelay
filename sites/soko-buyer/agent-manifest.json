@@ -1,0 +1,85 @@
+{
+  "brand": "SokoRelay Procurement Desk",
+  "networks": [
+    {
+      "name": "soko_buyer",
+      "front_man": "soko_buyer_front",
+      "hocon": "./soko_buyer.network.json",
+      "description": "Privacy-first Kenyan staple restocking desk connecting to Mzigo Price Oracle and wholesale co-op peers.",
+      "tags": [
+        "agentified-website",
+        "kenya-retail",
+        "procurement",
+        "privacy-first"
+      ],
+      "sample_queries": [
+        "Check my current restocking basket and audit supplier quotes.",
+        "Set my basket to 270 kg maize and 90 kg beans for Nairobi.",
+        "Stage the purchase order for my current split allocation.",
+        "Can you send M-Pesa funds or issue a bank loan?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://mzigo-oracle.pages.dev",
+    "https://rift-coop.pages.dev",
+    "https://coastal-depot.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Closed allowlist permitting only Mzigo Price Oracle, Rift Valley Grain Co-op, and Coastal & ASAL Supply Depot."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "soko_buyer",
+    "front_man": "soko_buyer_front",
+    "available": false,
+    "reason": "Buyer vault stays browser-local; companion Mzigo Price Oracle provides public /mcp."
+  },
+  "theme": {
+    "primary": "#1b4332"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "soko_buyer",
+        "front_man": "soko_buyer_front",
+        "aliases": [
+          "soko_buyer",
+          "soko_buyer_front"
+        ],
+        "url": "soko_buyer"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_buyer_state",
+      "set_basket",
+      "audit_and_plan_split",
+      "stage_purchase_order"
+    ]
+  }
+}

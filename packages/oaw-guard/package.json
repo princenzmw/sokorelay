@@ -1,0 +1,20 @@
+{
+  "name": "@sokorelay/oaw-guard",
+  "version": "0.1.0",
+  "description": "Zero-dependency egress PII/budget guard, 140-char consent payload sanitizer, prompt-injection scanner, and ECDSA P-256 receipt verifier for Open Agentic Websites.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./egress": "./src/egress-guard.js",
+    "./receipt": "./src/receipt-crypto.js",
+    "./ledger": "./src/oaw-privacy-ledger.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "Apache-2.0"
+}

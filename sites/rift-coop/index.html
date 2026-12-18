@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rift Valley Grain &amp; Livestock Co-op | Eldoret Dispatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-row">
+      <div>
+        <a class="wordmark" href="./">Rift Valley Grain &amp; Livestock Co-op</a>
+        <p class="deck">Eldoret, Uasin Gishu. Direct highland maize, Rosecoco beans, and goat lots with version-locked stock holds.</p>
+      </div>
+      <span class="hub-tag">Eldoret Hub</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="coop-grid">
+      <section class="panel" aria-labelledby="inv-heading">
+        <h2 id="inv-heading">Available wholesale lots</h2>
+        <p class="subline">Every lot carries an inventory version number. Reservations refuse stale versions or quantities above remaining stock.</p>
+        <div id="lot-cards" class="lot-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="res-heading">
+        <h2 id="res-heading">Reserve lot directly</h2>
+        <form id="reserve-form" class="field-grid">
+          <label>
+            <span>Wholesale lot</span>
+            <select id="res-lot"></select>
+          </label>
+          <label>
+            <span>Packs or head</span>
+            <input id="res-packs" type="number" min="1" value="2" />
+          </label>
+          <label>
+            <span>Buyer reference</span>
+            <input id="res-buyer" type="text" value="Eldoret Corner Duka" />
+          </label>
+          <button type="submit" class="btn-solid">Reserve lot</button>
+        </form>
+        <div id="reserve-status" class="status-banner" role="status">Select a lot to check stock or hold inventory.</div>
+      </section>
+    </div>
+
+    <section id="assistant" class="assistant dispatch-desk" aria-labelledby="assistant-heading">
+      <div class="dispatch-head">
+        <div>
+          <h2 id="assistant-heading">Ask Rift Valley Co-op</h2>
+          <p class="subline">Request current ex-works quotes or place a confirmed lot hold.</p>
+        </div>
+        <p id="assistant-status" class="assistant-status" role="status">Connecting assistant...</p>
+      </div>
+      <p class="assistant-note">Messages and this page's catalog go to the LLM provider you configure below. Reservations always require confirmation.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="network-footer">
+    <div class="container footer-row">
+      <nav aria-label="SokoRelay network">
+        <a href="https://sokorelay.pages.dev/">SokoRelay Desk</a>
+        <a href="https://mzigo-oracle.pages.dev/">Mzigo Price Oracle</a>
+        <a href="https://rift-coop.pages.dev/">Rift Valley Co-op</a>
+        <a href="https://coastal-depot.pages.dev/">Coastal Depot</a>
+        <a href="https://github.com/princenzmw/sokorelay" target="_blank" rel="noopener">Source (Apache-2.0)</a>
+      </nav>
+      <p class="footer-note">Synthetic demo inventory seeded near real Uasin Gishu World Bank RTFP medians. Reservations lock stock versions locally in this tab.</p>
+    </div>
+  </footer>
+</body>
+</html>

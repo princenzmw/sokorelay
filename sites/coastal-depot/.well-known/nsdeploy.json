@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "coastal_depot",
+      "front_man": "coastal_depot_front",
+      "aliases": [
+        "coastal_depot",
+        "coastal_depot_front"
+      ],
+      "url": "coastal_depot"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

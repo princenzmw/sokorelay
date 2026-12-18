@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "soko_buyer",
+  "front_man": "soko_buyer_front",
+  "available": false,
+  "reason": "Buyer vault stays browser-local; companion Mzigo Price Oracle provides public /mcp."
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "soko_buyer",
+      "front_man": "soko_buyer_front",
+      "aliases": [
+        "soko_buyer",
+        "soko_buyer_front"
+      ],
+      "url": "soko_buyer"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

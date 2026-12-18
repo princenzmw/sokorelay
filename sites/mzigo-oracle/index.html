@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mzigo Price Oracle | Kenyan Food Price Benchmarks (2007-2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-row">
+      <div>
+        <a class="wordmark" href="./">Mzigo Price Oracle</a>
+        <p class="deck">Kenyan staple price bulletin across 233 physical markets in 27 counties, compiled from World Bank Real Time Food Prices (2007 to 2026).</p>
+      </div>
+      <dl class="stat-strip" aria-label="Dataset coverage">
+        <div><dt>Markets</dt><dd id="kpi-markets" class="num">233</dd></div>
+        <div><dt>Counties</dt><dd id="kpi-counties" class="num">27</dd></div>
+        <div><dt>Records</dt><dd id="kpi-rows" class="num">55,692</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="bulletin-strip" id="county-spread-strip" aria-label="Live county price spread">
+      Loading 27-county staple spreads...
+    </section>
+
+    <section class="mcp-strip" aria-label="Public MCP endpoint">
+      <div>
+        <strong>Public Streamable HTTP MCP:</strong>
+        <code>https://mzigo-oracle-mcp.pnzamuwe.workers.dev/mcp</code>
+        <div id="mcp-live-status" class="mcp-status">5 read-only JSON-RPC 2.0 tools (CORS enabled, no API key required).</div>
+      </div>
+      <button type="button" id="test-mcp-btn" class="btn-outline">Test live MCP</button>
+    </section>
+
+    <div class="oracle-grid">
+      <section class="panel" aria-labelledby="fairness-heading">
+        <h2 id="fairness-heading">Quote fairness auditor</h2>
+        <p class="subline">Check whether a wholesale quote falls within a Kenyan county's 12-month RTFP band.</p>
+        <form id="fairness-form" class="field-grid">
+          <label>
+            <span>County</span>
+            <select id="fair-county"></select>
+          </label>
+          <label>
+            <span>Commodity</span>
+            <select id="fair-commodity">
+              <option value="maize_fao">Maize (KES per kg)</option>
+              <option value="beans">Beans (KES per kg)</option>
+              <option value="livestock_goat_s_fao">Goat (KES per head)</option>
+            </select>
+          </label>
+          <label>
+            <span>Pack weight (kg)</span>
+            <input id="fair-pack" type="number" min="1" step="1" value="90" />
+          </label>
+          <label>
+            <span>Quoted pack price (KES)</span>
+            <input id="fair-price" type="number" min="1" step="1" value="5400" />
+          </label>
+          <div class="field-actions span-2">
+            <button type="submit" class="btn-solid">Audit quote</button>
+          </div>
+        </form>
+
+        <div id="fairness-result" class="verdict-banner" role="status">Loading 233-market RTFP index...</div>
+
+        <div class="chart-block">
+          <div class="chart-head">
+            <strong id="trend-title">12-month county price path</strong>
+            <span class="hash-note num" id="provenance-hash"></span>
+          </div>
+          <svg id="trend-svg" viewBox="0 0 520 140" role="img" aria-label="County staple price trend"></svg>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="markets-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="markets-heading">Market directory</h2>
+            <p class="subline">Select any market row to inspect its county price history.</p>
+          </div>
+        </div>
+        <div class="filter-row">
+          <input id="mkt-search" type="search" placeholder="Filter by market or county (Eldoret, Turkana, Mombasa)..." />
+          <select id="mkt-group">
+            <option value="">All county groups</option>
+            <option value="Agricultural">Agricultural and Urban</option>
+            <option value="ASAL">Arid and Semi-Arid (ASAL)</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="market-table">
+            <thead>
+              <tr>
+                <th>Market</th>
+                <th>County</th>
+                <th class="num-col">Maize / kg</th>
+                <th class="num-col">Beans / kg</th>
+                <th class="num-col">Goat / head</th>
+              </tr>
+            </thead>
+            <tbody id="markets-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section id="assistant" class="assistant dispatch-desk" aria-labelledby="assistant-heading">
+      <div class="dispatch-head">
+        <div>
+          <h2 id="assistant-heading">Ask Mzigo Price Oracle</h2>
+          <p class="subline">Query county benchmarks, high-inflation watchlists, and quote fairness. Callable by any peer agent site or via the companion MCP worker.</p>
+        </div>
+        <p id="assistant-status" class="assistant-status" role="status">Connecting assistant...</p>
+      </div>
+      <p class="assistant-note">Messages and page queries go to the LLM provider you configure below. All 233-market lookups run locally inside your browser.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="network-footer">
+    <div class="container footer-row">
+      <nav aria-label="SokoRelay network">
+        <a href="https://sokorelay.pages.dev/">SokoRelay Desk</a>
+        <a href="https://mzigo-oracle.pages.dev/">Mzigo Price Oracle</a>
+        <a href="https://rift-coop.pages.dev/">Rift Valley Co-op</a>
+        <a href="https://coastal-depot.pages.dev/">Coastal Depot</a>
+        <a href="https://mzigo-oracle-mcp.pnzamuwe.workers.dev/health" target="_blank" rel="noopener">MCP Worker</a>
+        <a href="https://github.com/princenzmw/sokorelay" target="_blank" rel="noopener">Source (Apache-2.0)</a>
+      </nav>
+      <p class="footer-note">Real World Bank RTFP Kenya food-price records (233 markets, 27 counties, 2007 to 2026, SHA-256 b42fc567). Companion co-op stock lots are synthetic demo data.</p>
+    </div>
+  </footer>
+</body>
+</html>

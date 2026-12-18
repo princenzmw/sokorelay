@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SokoRelay | Kenyan Wholesale Procurement Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-row">
+      <div class="brand-lockup">
+        <a class="wordmark" href="./">SokoRelay</a>
+        <p class="deck">Compare Eldoret and Mombasa wholesale lots against 233 Kenyan food markets without exposing your cash ceiling.</p>
+      </div>
+      <div class="toolbar">
+        <div class="seg-group" role="group" aria-label="Workspace view">
+          <button type="button" class="persona-btn active" data-persona="buyer">Buyer</button>
+          <button type="button" class="persona-btn" data-persona="wholesaler">Suppliers</button>
+          <button type="button" class="persona-btn" data-persona="auditor">Audit log</button>
+        </div>
+        <label class="trap-switch">
+          <input id="rogue-trap-toggle" type="checkbox" />
+          <span>Rogue supplier trap</span>
+        </label>
+        <button type="button" id="replay-btn" class="btn-ghost">Run offline replay</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="persona-buyer" class="persona-panel">
+      <div class="ledger-layout">
+        <aside class="ledger-rail" aria-label="Basket and private budget">
+          <section class="rail-block" aria-labelledby="basket-heading">
+            <h2 id="basket-heading">Restock basket</h2>
+            <form id="basket-form" class="field-grid">
+              <label class="span-2">
+                <span>Delivery county</span>
+                <select id="basket-county">
+                  <option value="Nairobi" selected>Nairobi</option>
+                </select>
+              </label>
+              <label>
+                <span>Maize (kg)</span>
+                <input id="basket-maize" type="number" min="0" step="10" value="180" />
+              </label>
+              <label>
+                <span>Beans (kg)</span>
+                <input id="basket-beans" type="number" min="0" step="10" value="90" />
+              </label>
+              <label>
+                <span>Goats (head)</span>
+                <input id="basket-goats" type="number" min="0" step="1" value="2" />
+              </label>
+              <div class="field-actions span-2">
+                <button type="submit" class="btn-solid">Recalculate quotes</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="vault-sheet" aria-labelledby="vault-heading">
+            <div class="vault-title-row">
+              <h2 id="vault-heading">Private cash vault</h2>
+              <span class="vault-tag">Local tab only</span>
+            </div>
+            <p class="vault-note">Your ceiling, reserve buffer, shop name, and phone stay inside browser memory. Suppliers only see the county and kilogram request.</p>
+            <div class="field-grid">
+              <label>
+                <span>Cash ceiling (KES)</span>
+                <input id="vault-ceiling" type="number" min="1000" step="500" value="40000" />
+              </label>
+              <label>
+                <span>Reserve buffer (KES)</span>
+                <input id="vault-reserve" type="number" min="0" step="500" value="5000" />
+              </label>
+              <label class="span-2">
+                <span>Shop name</span>
+                <input id="vault-shop" type="text" value="Mama Njeri Duka" />
+              </label>
+              <label class="span-2">
+                <span>M-Pesa contact</span>
+                <input id="vault-phone" type="text" value="0712345678" />
+              </label>
+            </div>
+            <div class="headroom-meter" id="headroom-meter">
+              <div class="headroom-labels">
+                <span id="vault-summary">Spendable cap: 35,000 KES</span>
+                <span id="headroom-pct" class="num">0% used</span>
+              </div>
+              <div class="meter-track"><div id="headroom-fill" class="meter-fill"></div></div>
+            </div>
+          </section>
+        </aside>
+
+        <div class="ledger-main">
+          <div class="headline-strip">
+            <div>
+              <h1 id="headline-verdict">Comparing wholesale lots for Nairobi</h1>
+              <p class="subline" id="headline-detail">Landed prices include county transport and are checked against 2026 World Bank RTFP market medians.</p>
+            </div>
+            <span class="version-chip num" id="state-version-badge">v1</span>
+          </div>
+
+          <div id="quarantine-banner" class="quarantine-alert" hidden></div>
+
+          <div class="table-wrap">
+            <table class="quote-table">
+              <thead>
+                <tr>
+                  <th>Supplier and lot</th>
+                  <th class="num-col">Ex-works</th>
+                  <th class="num-col">Landed</th>
+                  <th class="num-col">County median</th>
+                  <th>Market spread</th>
+                </tr>
+              </thead>
+              <tbody id="quotes-tbody"></tbody>
+            </table>
+          </div>
+
+          <section class="split-summary" aria-labelledby="split-heading">
+            <div class="split-head">
+              <h2 id="split-heading">Recommended split order</h2>
+              <span class="savings-note num" id="savings-badge"></span>
+            </div>
+            <div id="allocation-box" class="allocation-lines"></div>
+            <div class="action-bar">
+              <button type="button" id="seal-po-btn" class="btn-solid">Seal purchase order</button>
+              <button type="button" id="test-egress-btn" class="btn-outline">Test 140-char scrub</button>
+              <button type="button" id="verify-mcp-btn" class="btn-outline">Verify via live MCP</button>
+            </div>
+            <div id="po-status" class="status-line" role="status">Ready to stage a verified purchase order.</div>
+          </section>
+
+          <section class="ledger-section" aria-label="Privacy ledger and signed receipts">
+            <oaw-privacy-ledger id="privacy-ledger"></oaw-privacy-ledger>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="persona-wholesaler" class="persona-panel sheet-panel" hidden>
+      <h2>Connected wholesale and benchmark sites</h2>
+      <p class="subline">Each supplier keeps its own inventory and confirmation window on its own domain. No central marketplace holds buyer funds or supplier prices.</p>
+      <div class="peer-grid" id="peer-cards"></div>
+    </section>
+
+    <section id="persona-auditor" class="persona-panel sheet-panel" hidden>
+      <h2>Privacy boundaries and conformance guarantees</h2>
+      <div class="auditor-grid">
+        <article class="audit-cell">
+          <h3>Private context isolation</h3>
+          <p>Only <code>lastReceiptId</code> and <code>lastAuditSummary</code> pass through <code>allow.to_upstream.sly_data</code>. Cash ceilings, reserve buffers, shop names, and phone numbers remain strictly in browser memory.</p>
+        </article>
+        <article class="audit-cell">
+          <h3>140-character outbound filter</h3>
+          <p>Peer requests pass through <code>scrubOutboundText</code> before leaving the tab, redacting Kenyan phone numbers, M-Pesa codes, and budget figures to match the runtime consent card.</p>
+        </article>
+        <article class="audit-cell">
+          <h3>Prompt-injection quarantine</h3>
+          <p>Turn on <strong>Rogue supplier trap</strong> in the top bar to inject hidden override instructions and BiDi characters into Coastal Depot quotes. Deterministic checks quarantine those lots before allocation.</p>
+        </article>
+        <article class="audit-cell">
+          <h3>Version-locked reservations</h3>
+          <p>Supplier reservations enforce <code>expectedVersion</code>, idempotency keys, and origin-isolated confirmation windows where the buyer enters dispatch contact directly on the supplier origin.</p>
+        </article>
+      </div>
+      <div id="replay-log" class="replay-box" hidden></div>
+    </section>
+
+    <section id="assistant" class="assistant dispatch-desk" aria-labelledby="assistant-heading">
+      <div class="dispatch-head">
+        <div>
+          <h2 id="assistant-heading">Procurement coordinator</h2>
+          <p class="subline">Ask the assistant to adjust your basket, query Mzigo Price Oracle across 233 markets, compare co-op quotes, or seal an order.</p>
+        </div>
+        <p id="assistant-status" class="assistant-status" role="status">Connecting assistant...</p>
+      </div>
+      <p class="assistant-note">Messages and sanitized basket counts go to the LLM provider you configure below. Private vault numbers never leave this tab, and sealing an order always asks for confirmation.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="network-footer">
+    <div class="container footer-row">
+      <nav aria-label="SokoRelay network">
+        <a href="https://sokorelay.pages.dev/">SokoRelay Desk</a>
+        <a href="https://mzigo-oracle.pages.dev/">Mzigo Price Oracle</a>
+        <a href="https://rift-coop.pages.dev/">Rift Valley Co-op</a>
+        <a href="https://coastal-depot.pages.dev/">Coastal Depot</a>
+        <a href="https://mzigo-oracle-mcp.pnzamuwe.workers.dev/health" target="_blank" rel="noopener">MCP Worker</a>
+        <a href="https://github.com/princenzmw/sokorelay" target="_blank" rel="noopener">Source (Apache-2.0)</a>
+      </nav>
+      <p class="footer-note">Price medians use real World Bank RTFP Kenya data (233 markets, 27 counties, 2007 to 2026, SHA-256 <code>b42fc567</code>). Co-op lot inventory and default buyer vault values are synthetic demo records.</p>
+    </div>
+  </footer>
+</body>
+</html>

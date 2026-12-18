@@ -1,0 +1,84 @@
+{
+  "brand": "Mzigo Price Oracle",
+  "networks": [
+    {
+      "name": "mzigo_oracle",
+      "front_man": "mzigo_oracle_front",
+      "hocon": "./mzigo_oracle.network.json",
+      "description": "Public Kenyan staple food price oracle across 233 physical markets in 27 counties (2007 to 2026 World Bank RTFP).",
+      "tags": [
+        "agentified-website",
+        "kenya-food-prices",
+        "price-oracle",
+        "open-data"
+      ],
+      "sample_queries": [
+        "What is the current median price of maize and beans in Nairobi?",
+        "Check if 6,500 KES for a 90 kg bag of maize in Uasin Gishu is fair.",
+        "Show the top 5 counties with the highest maize prices right now.",
+        "Can you process an M-Pesa payment or place a supplier order?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Public read-only oracle; serves benchmark data to any calling agent site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "mzigo_oracle",
+    "front_man": "mzigo_oracle_front",
+    "available": false,
+    "companion_endpoint": "https://mzigo-oracle-mcp.pnzamuwe.workers.dev/mcp",
+    "transport": "streamable-http",
+    "reason": "Static site bundle; public Streamable HTTP MCP endpoint runs on the companion Cloudflare Worker."
+  },
+  "theme": {
+    "primary": "#0e4d64"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "mzigo_oracle",
+        "front_man": "mzigo_oracle_front",
+        "aliases": [
+          "mzigo_oracle",
+          "mzigo_oracle_front"
+        ],
+        "url": "mzigo_oracle"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_oracle_overview",
+      "list_markets",
+      "get_market_benchmark",
+      "check_quote_fairness",
+      "get_county_watchlist"
+    ]
+  }
+}

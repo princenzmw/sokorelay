@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "mzigo_oracle": {}
+  }
+}

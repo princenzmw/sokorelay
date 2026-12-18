@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "coastal_depot",
+  "front_man": "coastal_depot_front",
+  "available": false,
+  "reason": "Static wholesale depot; reservations confirm inside origin-isolated windows."
+}

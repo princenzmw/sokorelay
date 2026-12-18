@@ -1,0 +1,6 @@
+name = "mzigo-oracle-mcp"
+main = "src/index.js"
+compatibility_date = "2026-12-18"
+
+[vars]
+SERVICE_NAME = "mzigo-price-oracle-mcp"

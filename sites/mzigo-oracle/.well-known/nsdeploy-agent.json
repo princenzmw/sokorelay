@@ -1,0 +1,9 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "mzigo_oracle",
+  "front_man": "mzigo_oracle_front",
+  "available": false,
+  "companion_endpoint": "https://mzigo-oracle-mcp.pnzamuwe.workers.dev/mcp",
+  "transport": "streamable-http",
+  "reason": "Static site bundle; public Streamable HTTP MCP endpoint runs on the companion Cloudflare Worker."
+}

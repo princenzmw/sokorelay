@@ -1,0 +1,20 @@
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/mzigo_oracle.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/data/markets_index.json
+  Access-Control-Allow-Origin: *
+/data/counties_summary.json
+  Access-Control-Allow-Origin: *
+/data/provenance.json
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

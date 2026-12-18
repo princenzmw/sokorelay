@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "rift_coop",
+  "front_man": "rift_coop_front",
+  "available": false,
+  "reason": "Static wholesale node; reservations run client-side or through origin-isolated write windows."
+}

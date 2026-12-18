@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "rift_coop",
+      "front_man": "rift_coop_front",
+      "aliases": [
+        "rift_coop",
+        "rift_coop_front"
+      ],
+      "url": "rift_coop"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

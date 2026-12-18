@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "soko_buyer"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

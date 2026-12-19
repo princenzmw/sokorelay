@@ -1,7 +1,7 @@
 {
   "name": "@sokorelay/oaw-guard",
   "version": "0.1.0",
-  "description": "Zero-dependency egress PII/budget guard, 140-char consent payload sanitizer, prompt-injection scanner, and ECDSA P-256 receipt verifier for Open Agentic Websites.",
+  "description": "Egress PII and budget guard, 140-char consent payload sanitizer, prompt-injection scanner, and ECDSA P-256 receipt verifier for Open Agentic Websites.",
   "type": "module",
   "main": "./src/index.js",
   "exports": {

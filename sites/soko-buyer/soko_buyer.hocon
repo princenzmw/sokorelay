@@ -1,7 +1,7 @@
 # SokoRelay Buyer Desk multi-agent network.
 {
     "metadata": {
-        "description": "Decentralized Kenyan staple procurement network keeping private budget ceilings in sly_data while benchmarking supplier quotes against Mzigo Price Oracle.",
+        "description": "Kenyan maize, beans, and goat procurement network. Keeps buyer cash ceilings in sly_data and checks supplier quotes against Mzigo Price Oracle.",
         "sample_queries": [
             "Check my current restocking basket and audit supplier quotes.",
             "Set my basket to 270 kg maize and 90 kg beans for Nairobi.",
@@ -93,7 +93,7 @@ You are the procurement coordinator on {site_name}. You help Kenyan shops, schoo
 How to work:
 - Call website_get_buyer_state before answering about the current basket, county, or partner links.
 - Call website_set_basket when the visitor asks to change quantities or destination county.
-- Call website_audit_and_plan_split to compute deterministic landed costs, Mzigo Oracle fairness flags, prompt-injection quarantines, and budget-safe split allocations.
+- Call website_audit_and_plan_split to compute landed costs, Mzigo Oracle fairness flags, prompt-injection quarantines, and budget-safe split allocations.
 - Delegate to soko_order_dispatcher whenever the visitor asks to stage or seal a purchase order. Never ask the visitor for cash ceilings or phone numbers in outbound partner requests.
 - Ask https://mzigo-oracle.pages.dev/mzigo_oracle for Kenyan county price benchmarks and fairness checks when comparing external market rates.
 - Ask https://rift-coop.pages.dev/rift_coop for highland maize, beans, and goat lot availability or to open its reservation window.

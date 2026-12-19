@@ -100,7 +100,8 @@ class DepotPage {
       title.textContent = `${lot.title} [${lot.lotId}]`;
       const meta = document.createElement("div");
       meta.className = "lot-meta";
-      meta.textContent = `${lot.packPriceKes.toLocaleString("en-US")} KES / pack (${lot.unitPriceKes} KES/unit), MOQ ${lot.moqPacks}, Stock ${lot.stockPacks} packs, v${lot.version}`;
+      const stockLabel = lot.commodity === "livestock_goat_s_fao" ? "head" : "packs";
+      meta.textContent = `${lot.packPriceKes.toLocaleString("en-US")} KES / pack (${lot.unitPriceKes.toLocaleString("en-US")} KES/unit), MOQ ${lot.moqPacks}, Stock ${lot.stockPacks} ${stockLabel}, v${lot.version}`;
       const notes = document.createElement("div");
       notes.className = "lot-meta";
       notes.textContent = lot.notes;

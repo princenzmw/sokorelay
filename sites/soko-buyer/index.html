@@ -152,11 +152,11 @@
     </section>
 
     <section id="persona-auditor" class="persona-panel sheet-panel" hidden>
-      <h2>Privacy boundaries and conformance guarantees</h2>
+      <h2>Privacy rules and test checks</h2>
       <div class="auditor-grid">
         <article class="audit-cell">
           <h3>Private context isolation</h3>
-          <p>Only <code>lastReceiptId</code> and <code>lastAuditSummary</code> pass through <code>allow.to_upstream.sly_data</code>. Cash ceilings, reserve buffers, shop names, and phone numbers remain strictly in browser memory.</p>
+          <p>Only <code>lastReceiptId</code> and <code>lastAuditSummary</code> pass through <code>allow.to_upstream.sly_data</code>. Cash ceilings, reserve buffers, shop names, and phone numbers stay in browser memory.</p>
         </article>
         <article class="audit-cell">
           <h3>140-character outbound filter</h3>
@@ -164,11 +164,11 @@
         </article>
         <article class="audit-cell">
           <h3>Prompt-injection quarantine</h3>
-          <p>Turn on <strong>Rogue supplier trap</strong> in the top bar to inject hidden override instructions and BiDi characters into Coastal Depot quotes. Deterministic checks quarantine those lots before allocation.</p>
+          <p>Turn on <strong>Rogue supplier trap</strong> in the top bar to inject hidden override text and BiDi characters into Coastal Depot quotes. The egress guard quarantines those lots before allocation runs.</p>
         </article>
         <article class="audit-cell">
-          <h3>Version-locked reservations</h3>
-          <p>Supplier reservations enforce <code>expectedVersion</code>, idempotency keys, and origin-isolated confirmation windows where the buyer enters dispatch contact directly on the supplier origin.</p>
+          <h3>Stock version checks</h3>
+          <p>Supplier reservations check <code>expectedVersion</code> and idempotency keys. Buyers enter dispatch contact directly inside the supplier's confirmation window.</p>
         </article>
       </div>
       <div id="replay-log" class="replay-box" hidden></div>

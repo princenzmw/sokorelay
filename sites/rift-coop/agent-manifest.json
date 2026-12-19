@@ -5,7 +5,7 @@
       "name": "rift_coop",
       "front_man": "rift_coop_front",
       "hocon": "./rift_coop.network.json",
-      "description": "Eldoret wholesale grain and livestock co-op offering version-locked maize, beans, and goat lots.",
+      "description": "Eldoret wholesale grain and livestock co-op with version-locked maize, beans, and goat lots.",
       "tags": [
         "agentified-website",
         "kenya-wholesale",

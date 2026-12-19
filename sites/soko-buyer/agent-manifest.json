@@ -5,12 +5,12 @@
       "name": "soko_buyer",
       "front_man": "soko_buyer_front",
       "hocon": "./soko_buyer.network.json",
-      "description": "Privacy-first Kenyan staple restocking desk connecting to Mzigo Price Oracle and wholesale co-op peers.",
+      "description": "Kenyan maize, beans, and goat procurement desk that keeps buyer budget ceilings local and checks quotes against Mzigo Price Oracle.",
       "tags": [
         "agentified-website",
         "kenya-retail",
         "procurement",
-        "privacy-first"
+        "privacy"
       ],
       "sample_queries": [
         "Check my current restocking basket and audit supplier quotes.",

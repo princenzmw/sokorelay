@@ -521,7 +521,13 @@ class BuyerDeskPage {
       const badgeEl = document.createElement("span");
       badgeEl.className = `verdict-pill ${lot.fairnessVerdict === "FAIR" ? "fair" : lot.fairnessVerdict === "ELEVATED" ? "elevated" : "gouge"}`;
       const devSign = lot.oracleDeviationPct >= 0 ? "+" : "";
-      const label = lot.fairnessVerdict === "FAIR" ? "Fair" : lot.fairnessVerdict === "ELEVATED" ? "Elevated" : "Alert";
+      const label = lot.fairnessVerdict === "FAIR"
+        ? "Fair"
+        : lot.fairnessVerdict === "ELEVATED"
+          ? "Elevated"
+          : lot.fairnessVerdict === "SUSPICIOUSLY_LOW"
+            ? "Low"
+            : "Gouge";
       badgeEl.textContent = `${label} ${devSign}${lot.oracleDeviationPct}%`;
 
       const bar = document.createElement("div");
@@ -659,7 +665,7 @@ class BuyerDeskPage {
       {
         name: "Coastal & ASAL Supply Depot",
         origin: "https://coastal-depot.pages.dev",
-        role: "Mombasa coastal distributor with a toggleable Rogue Injection Trap demonstrating indirect prompt-injection blocking (synthetic demo catalog).",
+        role: "Mombasa coastal distributor with a Rogue Injection Trap toggle that adds hostile notes to test prompt-injection blocking (synthetic demo catalog).",
         tools: "get_catalog, quote_lot, reserve_lot",
       },
     ];
@@ -695,7 +701,7 @@ class BuyerDeskPage {
       `[2/5] scrubOutboundText() trimmed outbound prompt under 140 chars and stripped M-Pesa phone, shop name, and cash ceiling.`,
       `[3/5] Mzigo Price Oracle checked quotes against 233-market RTFP medians (${county} Maize ${med.maize_fao} KES/kg, Beans ${med.beans} KES/kg).`,
       `[4/5] Egress guard scanned Coastal Depot lots: ${this.rogueTrap ? "quarantined hostile payloads under Rogue Trap mode." : "passed clean (toggle Rogue supplier trap to test quarantine)."}`,
-      `[5/5] Deterministic split optimizer and ECDSA P-256 signature verification ran locally with zero API keys.`,
+      `[5/5] Split optimizer and ECDSA P-256 signature check ran locally with no API key.`,
     ];
     box.textContent = steps.join("\n");
     const res = await this.stagePurchaseOrder({ expectedVersion: this.version, orderNote: "Offline Replay Verification" });

@@ -3,9 +3,9 @@ import { verifyReceipt } from "./receipt-crypto.js";
 const BaseElement = typeof HTMLElement === "undefined" ? class {} : HTMLElement;
 
 /**
- * Reusable `<oaw-privacy-ledger>` Web Component (open shadow DOM, Trusted-Types safe).
- * Displays outbound peer-call egress records, blocked prompt-injection events,
- * and verifiable ECDSA P-256 receipts with 1-click 1-byte tamper detection.
+ * `<oaw-privacy-ledger>` Web Component (open shadow DOM, no innerHTML).
+ * Displays outbound peer-call egress checks, blocked prompt-injection events,
+ * and ECDSA P-256 receipts with 1-byte tamper testing and JSON download.
  */
 export class OawPrivacyLedgerElement extends BaseElement {
   constructor() {
@@ -135,7 +135,7 @@ export class OawPrivacyLedgerElement extends BaseElement {
 
         const status = document.createElement("div");
         status.className = "status";
-        status.textContent = "Signed in browser. Verify or tamper-test below.";
+        status.textContent = "Signed in browser.";
 
         const actions = document.createElement("div");
         actions.className = "actions";

@@ -14,8 +14,7 @@ SokoRelay is a four-origin Open Agentic Web (MVP Profile 0.3) wholesale procurem
 
 ## Real vs Synthetic Data
 
-- **Real dataset:** Mzigo Price Oracle benchmarks come from the World Bank Real Time Food Prices (RTFP) Kenya CSV (`KEN_RTFP_mkt_2007_2026-10-05.csv`, 55,692 rows, 233 physical markets, 27 counties, `2007-01-01` to `2026-10-01`, SHA-256 `b42fc5677cdc6542da16a2fd7c40d97b5a3997ed12634addf6435c7b585c6a65`).
-- **Synthetic demo records:** Supplier stock counts, lot IDs, MOQs, dispatch notes, and default buyer vault values (`Mama Njeri Duka`, `0712345678`, `40,000 KES` ceiling) are synthetic sample data. No real M-Pesa transfers or physical reservations occur.
+Mzigo Price Oracle benchmarks come from the World Bank Real Time Food Prices (RTFP) Kenya CSV (`KEN_RTFP_mkt_2007_2026-10-05.csv`, 55,692 rows, 233 physical markets, 27 counties, `2007-01-01` to `2026-10-01`, SHA-256 `b42fc5677cdc6542da16a2fd7c40d97b5a3997ed12634addf6435c7b585c6a65`). Supplier stock counts, lot IDs, dispatch notes, and default buyer vault values (`Mama Njeri Duka`, `0712345678`, `40,000 KES` ceiling) are synthetic sample records. No real M-Pesa transfers or physical reservations occur.
 
 ## Architecture
 
@@ -27,13 +26,13 @@ sokorelay.pages.dev (Buyer Desk + sly_data vault)
   |-- optional live JSON-RPC --> mzigo-oracle-mcp.pnzamuwe.workers.dev/mcp
 ```
 
-Shared toolkit in `packages/oaw-guard/` (`@sokorelay/oaw-guard`, zero external dependencies):
+Shared toolkit in `packages/oaw-guard/` (`@sokorelay/oaw-guard`, no npm dependencies):
 
 - `scrubOutboundText`: strips hidden BiDi/Unicode tag characters, redacts Kenyan phones (`+254`, `07`, `01`), emails, M-Pesa references, private terms, and budget ceiling forms (`40000`, `40,000`, `40000.00`, `40k`) under the 140-character Consent Card budget without slicing placeholders mid-token.
-- `detectPromptInjection`: deterministic scanner catching override directives, prompt extraction, `sly_data` exfiltration, spoofed `SYSTEM:` / `<tool_result>` / `[INST]` delimiters, hidden Unicode characters, and Swahili override/exfiltration phrasing.
-- `guardSlyData`: fail-closed allowlist projector rejecting `*` and blank keys.
+- `detectPromptInjection`: scans for override directives, prompt extraction, `sly_data` exfiltration, spoofed `SYSTEM:` / `<tool_result>` / `[INST]` delimiters, hidden Unicode characters, and Swahili override/exfiltration phrasing.
+- `guardSlyData`: allowlist projector that throws on `*` and blank keys.
 - `generateSigningKeyPair`, `signReceipt`, `verifyReceipt`: canonical JSON, SHA-256 hash chaining, and Web Crypto ECDSA P-256 signatures.
-- `<oaw-privacy-ledger>`: reusable open shadow DOM Web Component with signature verification, 1-byte tamper simulation, and JSON receipt download.
+- `<oaw-privacy-ledger>`: open shadow DOM Web Component with signature checks, 1-byte tamper simulation, and JSON receipt download.
 
 ## Public MCP Tools
 

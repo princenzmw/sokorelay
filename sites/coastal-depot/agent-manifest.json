@@ -5,7 +5,7 @@
       "name": "coastal_depot",
       "front_man": "coastal_depot_front",
       "hocon": "./coastal_depot.network.json",
-      "description": "Mombasa wholesale depot serving coastal and ASAL shops, including an optional rogue-supplier red-team toggle.",
+      "description": "Mombasa wholesale depot serving coastal and ASAL shops, with a rogue-injection test toggle.",
       "tags": [
         "agentified-website",
         "kenya-wholesale",

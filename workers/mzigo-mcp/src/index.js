@@ -5,15 +5,24 @@ import { OracleEngine } from "./oracle-engine.js";
 
 const engine = new OracleEngine({ markets, counties, provenance });
 
+const READ_ONLY_ANNOTATIONS = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+};
+
 const TOOLS = [
   {
     name: "get_oracle_overview",
     description: "Read Mzigo Price Oracle provenance, dataset coverage (233 markets, 27 counties), and supported commodities.",
+    annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
     name: "list_markets",
     description: "List Kenyan physical markets from the 233-market RTFP index filtered by county, countyGroup, or search query.",
+    annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -28,6 +37,7 @@ const TOOLS = [
   {
     name: "get_market_benchmark",
     description: "Return latest KES price, county median, 12-month bounds, and YoY inflation for a Kenyan market or county.",
+    annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -41,6 +51,7 @@ const TOOLS = [
   {
     name: "check_quote_fairness",
     description: "Check whether a quoted supplier price in KES is FAIR, ELEVATED, GOUGE_ALERT, or SUSPICIOUSLY_LOW against Kenyan RTFP county medians.",
+    annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -56,6 +67,7 @@ const TOOLS = [
   {
     name: "get_county_watchlist",
     description: "Rank Kenyan counties by latest median staple price and YoY inflation.",
+    annotations: READ_ONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
       additionalProperties: false,

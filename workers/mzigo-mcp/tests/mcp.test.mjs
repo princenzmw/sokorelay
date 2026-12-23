@@ -38,25 +38,62 @@ test("mzigo-mcp handles CORS preflight, /health, initialize, tools/list, and too
   assert.equal(listRes.status, 200);
   const listJson = await listRes.json();
   assert.equal(listJson.result.tools.length, 5);
+  for (const tool of listJson.result.tools) {
+    assert.deepEqual(tool.annotations, {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    });
+  }
 
-  const callRes = await handleMcpRequest(
-    new Request("https://mcp.example/mcp", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        jsonrpc: "2.0",
-        id: 2,
-        method: "tools/call",
-        params: {
-          name: "check_quote_fairness",
-          arguments: { county: "Nairobi", commodity: "maize_fao", quotedPriceKes: 5400, packKg: 90 },
-        },
+  async function callTool(id, name, args = {}) {
+    const res = await handleMcpRequest(
+      new Request("https://mcp.example/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } }),
       }),
-    }),
-  );
-  assert.equal(callRes.status, 200);
-  const callJson = await callRes.json();
-  const payload = JSON.parse(callJson.result.content[0].text);
-  assert.equal(payload.ok, true);
-  assert.equal(payload.verdict, "FAIR");
+    );
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.result.isError, false);
+    return JSON.parse(json.result.content[0].text);
+  }
+
+  const overview = await callTool(2, "get_oracle_overview");
+  assert.equal(overview.ok, true);
+  assert.equal(overview.marketCount, 233);
+  assert.equal(overview.countyCount, 27);
+  assert.match(overview.sourceSha256, /^[0-9a-f]{64}$/);
+
+  const markets = await callTool(3, "list_markets", { county: "Nairobi", limit: 20 });
+  assert.equal(markets.ok, true);
+  assert.equal(markets.totalMatched, 8);
+  assert.equal(markets.markets.length, 8);
+
+  const benchmark = await callTool(4, "get_market_benchmark", {
+    marketOrCounty: "Mandera",
+    commodity: "maize_fao",
+  });
+  assert.equal(benchmark.ok, true);
+  assert.equal(benchmark.county, "Mandera");
+  assert.ok(benchmark.countyMedianKes > 0);
+
+  const fairness = await callTool(5, "check_quote_fairness", {
+    county: "Nairobi",
+    commodity: "maize_fao",
+    quotedPriceKes: 5400,
+    packKg: 90,
+  });
+  assert.equal(fairness.ok, true);
+  assert.equal(fairness.verdict, "FAIR");
+
+  const watchlist = await callTool(6, "get_county_watchlist", {
+    commodity: "maize_fao",
+    limit: 5,
+  });
+  assert.equal(watchlist.ok, true);
+  assert.equal(watchlist.watchlist.length, 5);
+  assert.ok(watchlist.watchlist[0].medianCloseKes >= watchlist.watchlist[4].medianCloseKes);
 });

@@ -67,6 +67,38 @@ const TOOLS = [
   },
 ];
 
+const AGENT_MANIFEST = {
+  brand: "Mzigo Price Oracle MCP",
+  networks: [
+    {
+      name: "mzigo_oracle",
+      front_man: "mzigo_oracle_front",
+      description:
+        "Public Kenyan staple food price oracle across 233 physical markets in 27 counties (2007 to 2026 World Bank RTFP).",
+      tags: ["agentified-website", "kenya-food-prices", "price-oracle", "open-data", "mcp"],
+      sample_queries: [
+        "What is the current median price of maize and beans in Nairobi?",
+        "Check if 6,500 KES for a 90 kg bag of maize in Uasin Gishu is fair.",
+        "Show the top 5 counties with the highest maize prices right now.",
+      ],
+    },
+  ],
+  companion_site: "https://mzigo-oracle.pages.dev/",
+  agent_mcp: {
+    protocol: "nsdeploy-agent-mcp/v1",
+    network: "mzigo_oracle",
+    front_man: "mzigo_oracle_front",
+    available: true,
+    endpoint: "https://mzigo-oracle-mcp.pnzamuwe.workers.dev/mcp",
+    transport: "streamable-http",
+    auth: "none",
+  },
+  actions: {
+    version: 1,
+    agentTools: TOOLS.map((t) => t.name),
+  },
+};
+
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, HEAD, POST, OPTIONS",
@@ -105,6 +137,16 @@ export async function handleMcpRequest(request) {
 
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: CORS_HEADERS });
+  }
+
+  if ((request.method === "GET" || request.method === "HEAD") && url.pathname === "/agent-manifest.json") {
+    if (request.method === "HEAD") {
+      return new Response(null, {
+        status: 200,
+        headers: { "Content-Type": "application/json", ...CORS_HEADERS },
+      });
+    }
+    return jsonResponse(AGENT_MANIFEST);
   }
 
   if ((request.method === "GET" || request.method === "HEAD") && (url.pathname === "/health" || url.pathname === "/")) {

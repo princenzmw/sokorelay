@@ -7,6 +7,17 @@ test("mzigo-mcp handles CORS preflight, /health, initialize, tools/list, and too
   assert.equal(preflight.status, 204);
   assert.equal(preflight.headers.get("Access-Control-Allow-Origin"), "*");
 
+  const manifestGet = await handleMcpRequest(new Request("https://mcp.example/agent-manifest.json", { method: "GET" }));
+  assert.equal(manifestGet.status, 200);
+  assert.equal(manifestGet.headers.get("Access-Control-Allow-Origin"), "*");
+  const manifest = await manifestGet.json();
+  assert.equal(manifest.agent_mcp.available, true);
+  assert.equal(manifest.agent_mcp.endpoint, "https://mzigo-oracle-mcp.pnzamuwe.workers.dev/mcp");
+  assert.equal(manifest.actions.agentTools.length, 5);
+
+  const manifestHead = await handleMcpRequest(new Request("https://mcp.example/agent-manifest.json", { method: "HEAD" }));
+  assert.equal(manifestHead.status, 200);
+
   const health = await handleMcpRequest(new Request("https://mcp.example/health", { method: "GET" }));
   assert.equal(health.status, 200);
   const hJson = await health.json();

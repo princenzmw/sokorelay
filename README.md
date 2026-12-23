@@ -1,5 +1,7 @@
 # SokoRelay and Mzigo Price Oracle
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/princenzmw-sokorelay-9snvem?v=5db8d96d080d976379e5b3ffa16b6127)](https://m8ven.ai/mcp/princenzmw-sokorelay-9snvem?s=readme&mp=tqi9s0.wzKuv3uCtX_wXKtbuMXPL5)
+
 SokoRelay is a four-origin Open Agentic Web (MVP Profile 0.3) wholesale procurement network for Kenyan maize, beans, and goats. Small shops, schools, and kitchens compare Eldoret and Mombasa supplier quotes against 233 physical markets in 27 counties while keeping private cash ceilings, reserve buffers, shop names, and M-Pesa phone numbers inside browser memory.
 
 ## Live Deployments

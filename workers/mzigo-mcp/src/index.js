@@ -73,6 +73,7 @@ const AGENT_MANIFEST = {
     {
       name: "mzigo_oracle",
       front_man: "mzigo_oracle_front",
+      hocon: "https://mzigo-oracle.pages.dev/mzigo_oracle.network.json",
       description:
         "Public Kenyan staple food price oracle across 233 physical markets in 27 counties (2007 to 2026 World Bank RTFP).",
       tags: ["agentified-website", "kenya-food-prices", "price-oracle", "open-data", "mcp"],
@@ -80,9 +81,21 @@ const AGENT_MANIFEST = {
         "What is the current median price of maize and beans in Nairobi?",
         "Check if 6,500 KES for a 90 kg bag of maize in Uasin Gishu is fair.",
         "Show the top 5 counties with the highest maize prices right now.",
+        "Can you process an M-Pesa payment or place a supplier order?",
       ],
     },
   ],
+  llm_router: {
+    base_url: "https://api.otari.ai/api/v1",
+    mock: false,
+    byok_router: "https://api.otari.ai/api/v1",
+  },
+  allowed_peers: [],
+  peer_policy: {
+    mode: "closed",
+    deny_origins: [],
+    note: "Public read-only MCP endpoint; serves benchmark data to any calling agent or MCP client.",
+  },
   companion_site: "https://mzigo-oracle.pages.dev/",
   agent_mcp: {
     protocol: "nsdeploy-agent-mcp/v1",

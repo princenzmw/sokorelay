@@ -11,6 +11,10 @@ test("mzigo-mcp handles CORS preflight, /health, initialize, tools/list, and too
   assert.equal(manifestGet.status, 200);
   assert.equal(manifestGet.headers.get("Access-Control-Allow-Origin"), "*");
   const manifest = await manifestGet.json();
+  assert.equal(manifest.networks[0].hocon, "https://mzigo-oracle.pages.dev/mzigo_oracle.network.json");
+  assert.equal(manifest.llm_router.base_url, "https://api.otari.ai/api/v1");
+  assert.deepEqual(manifest.allowed_peers, []);
+  assert.equal(manifest.peer_policy.mode, "closed");
   assert.equal(manifest.agent_mcp.available, true);
   assert.equal(manifest.agent_mcp.endpoint, "https://mzigo-oracle-mcp.pnzamuwe.workers.dev/mcp");
   assert.equal(manifest.actions.agentTools.length, 5);

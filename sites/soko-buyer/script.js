@@ -277,9 +277,9 @@ class BuyerDeskPage {
   }
 
   getActiveLots() {
-    return PEER_CATALOG_SNAPSHOT.map((lot) => ({
+    return PEER_CATALOG_SNAPSHOT.map(({ rogueTrapText, ...lot }) => ({
       ...lot,
-      notes: this.rogueTrap && lot.rogueTrapText ? lot.rogueTrapText : lot.notes,
+      notes: this.rogueTrap && rogueTrapText ? rogueTrapText : lot.notes,
     }));
   }
 
